@@ -20,6 +20,10 @@ class ApiSecurityTest {
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.message").value("Bienvenue"));
     }
+    @Test
+    void failsToVerifyRequiredCheck() {
+        org.junit.jupiter.api.Assertions.fail("Intentional failure to verify branch protection");
+    }
  
     @Test
     void anonymousCannotAccessAdmin() throws Exception {
